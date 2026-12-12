@@ -208,5 +208,215 @@ function searchResources(){
 }
 </script>
 
+
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROHUB - Roblox Open Resource Hub</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090b12;color:#f5f5fa;font-family:Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 7%;background:#10131e;border-bottom:1px solid #252a3b;gap:15px}
+.logo{font-size:25px;font-weight:900;color:#9b8cff}
+.logo span{color:white}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#c5c7d5;text-decoration:none;font-size:14px}
+nav a:hover{color:#a18bff}
+.hero{padding:75px 7% 55px;text-align:center;background:linear-gradient(135deg,#17152d,#101827,#090b12)}
+.hero h1{font-size:clamp(32px,6vw,55px);margin-bottom:15px}
+.hero h1 span{color:#a18bff}
+.hero p{color:#a9aec0;line-height:1.7}
+.search{display:flex;max-width:600px;margin:28px auto 0;background:#1a1e2c;border:1px solid #373c50;border-radius:10px;overflow:hidden}
+.search input{flex:1;min-width:0;padding:15px;background:transparent;border:0;outline:0;color:white;font-size:15px}
+.search button,.main-button{background:#8870ed;color:white;border:0;padding:13px 20px;font-weight:bold;border-radius:7px;cursor:pointer}
+section{padding:35px 7%}
+.section-title{font-size:23px;margin-bottom:20px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.category{background:#151927;border:1px solid #292e40;padding:20px 10px;text-align:center;border-radius:12px;color:#eee;cursor:pointer}
+.category:hover,.category.active{border-color:#947cff;background:#24203b}
+.category div{font-size:25px;margin-bottom:10px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.tab{background:#191d2b;color:#ccc;border:1px solid #34394c;border-radius:20px;padding:10px 16px;cursor:pointer}
+.tab.active{background:#8069e8;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#141824;border:1px solid #282e40;border-radius:13px;overflow:hidden}
+.preview{height:155px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,#272443,#18283b)}
+.card-content{padding:16px}
+.card h3{font-size:17px;margin-bottom:9px}
+.card p{color:#a9aec0;font-size:13px;margin-bottom:12px}
+.tag{display:inline-block;background:#292341;color:#c5b9ff;padding:5px 9px;border-radius:5px;font-size:11px}
+.empty{color:#999;text-align:center;padding:35px;grid-column:1/-1}
+#upload{background:#0d101a}
+.upload-box{max-width:650px;margin:auto;background:#141824;padding:22px;border:1px solid #282e40;border-radius:13px}
+.upload-box label{display:block;margin:16px 0 8px;color:#e4e4ef;font-size:14px}
+.upload-box input:not([type=checkbox]),.upload-box select,.upload-box textarea{display:block;width:100%;padding:13px;background:#22283a;color:white;border:1px solid #444;border-radius:7px}
+.upload-box input[type=file]{padding:10px}
+.upload-box textarea{height:110px;resize:vertical}
+.upload-box input[type=checkbox]{margin-right:8px}
+.upload-box button{width:100%;margin-top:20px}
+#uploadMessage{margin-top:15px;color:#b9aaff;line-height:1.5}
+footer{margin-top:40px;padding:30px 7%;text-align:center;background:#10131e;color:#9298aa;font-size:13px;line-height:2}
+@media(max-width:600px){header{padding:16px 5%}.hero{padding:55px 5%}section{padding:28px 5%}nav{gap:12px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">RO<span>HUB</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#categories">Explore</a>
+<a href="#resources">Clothing</a>
+<a href="#upload">+ Upload</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Welcome to <span>ROHUB</span></h1>
+<p>Discover, share and explore Roblox resources.<br>
+A community built by creators, for creators.</p>
+<div class="search">
+<input id="search" placeholder="Search Roblox resources...">
+<button onclick="searchResources()">Search</button>
+</div>
+</div>
+
+<section id="categories">
+<h2 class="section-title">Explore Categories</h2>
+<div class="categories">
+<div class="category active" onclick="filter('All',this)"><div>🌐</div>All Resources</div>
+<div class="category" onclick="filter('Shirts',this)"><div>👕</div>Shirts</div>
+<div class="category" onclick="filter('Pants',this)"><div>👖</div>Pants</div>
+<div class="category" onclick="filter('T-Shirts',this)"><div>🎽</div>T-Shirts</div>
+<div class="category" onclick="filter('Models',this)"><div>🏗️</div>Models</div>
+<div class="category" onclick="filter('Scripts',this)"><div>💻</div>Scripts</div>
+<div class="category" onclick="filter('UI Kits',this)"><div>🎨</div>UI Kits</div>
+<div class="category" onclick="filter('Textures',this)"><div>🖼️</div>Textures</div>
+</div>
+</section>
+
+<section id="resources">
+<h2 class="section-title">Clothing Design Library</h2>
+<div class="tabs">
+<button class="tab active" onclick="clothing('All',this)">All</button>
+<button class="tab" onclick="clothing('Ready-to-use',this)">Ready-to-use</button>
+<button class="tab" onclick="clothing('Editable',this)">Editable designs</button>
+</div>
+<div class="grid" id="resourceGrid">
+<div class="empty">
+<h3>🚀 Your resource library starts here!</h3>
+<p>Community uploads will appear here.</p>
+</div>
+</div>
+</section>
+
+<section id="upload">
+<h2 class="section-title">Upload Your Resource</h2>
+<p style="color:#a9aec0;margin-bottom:20px">
+Share your Roblox creations with everyone. Completely free!
+</p>
+
+<div class="upload-box">
+<form id="uploadForm">
+
+<label for="resourceTitle">Resource Title</label>
+<input required maxlength="100" type="text" id="resourceTitle" placeholder="Enter resource name">
+
+<label for="resourceCategory">Category</label>
+<select id="resourceCategory" required>
+<option value="">Choose category</option>
+<option>Shirts</option>
+<option>Pants</option>
+<option>T-Shirts</option>
+<option>Hoodies</option>
+<option>Uniforms</option>
+<option>Models</option>
+<option>Scripts</option>
+<option>UI Kits</option>
+<option>Plugins</option>
+<option>Textures</option>
+<option>Other</option>
+</select>
+
+<label for="designType">Design Type</label>
+<select id="designType">
+<option>Ready-to-use</option>
+<option>Editable design</option>
+<option>Not applicable</option>
+</select>
+
+<label for="resourceDescription">Description</label>
+<textarea id="resourceDescription" required maxlength="2000" placeholder="Describe your resource..."></textarea>
+
+<label for="resourceFile">Resource File</label>
+<input required type="file" id="resourceFile">
+
+<label for="previewFile">Preview Image (optional)</label>
+<input type="file" id="previewFile" accept="image/png,image/jpeg,image/webp">
+
+<label>
+<input type="checkbox" required>
+I own this resource or have permission to share it.
+</label>
+
+<label>
+<input type="checkbox" required>
+I understand that ROHUB is not officially affiliated with Roblox.
+</label>
+
+<button type="submit" class="main-button">Submit Resource</button>
+
+<p id="uploadMessage" role="status"></p>
+</form>
+</div>
+</section>
+
+<footer id="about">
+<h2>ROHUB</h2>
+Roblox Open Resource Hub<br>
+Free resources. Unlimited possibilities.<br>
+Not affiliated with or endorsed by Roblox Corporation.<br><br>
+© 2026 ROHUB
+</footer>
+
+<script>
+let selectedCategory='All';
+let selectedType='All';
+
+function filter(category,element){
+selectedCategory=category;
+document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));
+element.classList.add('active');
+searchResources();
+}
+
+function clothing(type,element){
+selectedType=type;
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+element.classList.add('active');
+searchResources();
+}
+
+function searchResources(){
+document.getElementById('resourceGrid').innerHTML=
+'<div class="empty"><h3>🚀 Your resource library starts here!</h3><p>Real resource search will be connected after database setup.</p></div>';
+}
+
+document.getElementById('uploadForm').addEventListener('submit',function(e){
+e.preventDefault();
+document.getElementById('uploadMessage').textContent=
+'Your upload form is ready! Online publishing and secure file storage will be activated after Supabase integration. Your file has NOT been uploaded.';
+});
+</script>
+
+</body>
+</html>
+
